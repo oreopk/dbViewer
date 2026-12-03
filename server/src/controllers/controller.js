@@ -24,3 +24,13 @@ exports.getRows = async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 };
+
+
+exports.getConnection = (req, res) => {
+  res.json({
+    host: pool.options.host,
+    port: pool.options.port,
+    database: pool.options.database,
+    user: pool.options.user,
+  });
+};
