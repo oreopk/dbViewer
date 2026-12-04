@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Loader from "./components/Loader";
-import TextField from "@mui/material/TextField";
 import ConnectionForm from "./components/ConnectionForm";
 
 import {
@@ -20,7 +19,7 @@ function App() {
   const [table, setTable] = useState<TableInfo[] | null>(null);
   const [row, setRow] = useState<Record<string, unknown>[] | null>(null);
   const [selectedTable, setSelectedTable] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [connection, setConnection] = useState({
     host: "",
     port: "",
@@ -64,7 +63,6 @@ useEffect(() => {
 
 
   useEffect(() => {
-    setLoading(true);
     fetch("/api/tables")
       .then((response) => response.json())
       .then((data) => setTable(data))
